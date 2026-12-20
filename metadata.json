@@ -1,0 +1,6 @@
+{
+  "name": "MINH TƯỚNG QUÁN",
+  "description": "Nền tảng tra cứu tri thức và hỗ trợ phân tích sinh trắc, nhân tướng học bằng AI (Hoa Ấn, Thủ Ấn, Diện Ấn) — Quan sát dấu ấn, khám phá tri thức.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

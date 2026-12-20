@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --color-umber: #30251F;
+  --color-wood: #49372C;
+  --color-paper: #F3EEE5;
+  --color-paper-soft: #FAF7F2;
+  --color-jade: #155B52;
+  --color-jade-dark: #0F443D;
+  --color-brass: #B58A4B;
+  --color-brass-dark: #946E36;
+  --color-sand: #D9CBB8;
+  --color-sand-light: #E8DFD2;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F3EEE5;
+    color: #30251F;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle horizontal scan sweep for biometric analyzers */
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Subtle paper grain background texture */
+.paper-surface {
+  background-color: #F3EEE5;
+  background-image:
+    radial-gradient(rgba(73, 55, 44, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(181, 138, 75, 0.025) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Custom calm scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EDE6DA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C9B9A2;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A99377;
+}
+
+/* Print / PDF export rules for crisp Vietnamese typography */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #30251F !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-area {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan-sweep {
+    animation: none;
+  }
+}
